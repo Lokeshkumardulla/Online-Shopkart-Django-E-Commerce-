@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}<h1 class="h3">Checkout</h1>
+<form method="post" class="once">{% csrf_token %}
+    <div class="panel">
+        <h2 class="h5">Shipping address</h2>{% for a in addresses %}<label class="d-block mb-2"><input type="radio"
+                name="address" value="{{ a.pk }}" required> {{ a }}</label>{% endfor %}<a
+            href="{% url 'add_address' %}">Add a new address</a>
+    </div>
+    <div class="panel">
+        <h2 class="h5">Order summary</h2>{% for i in cart.items.all %}<div>{{ i.product.name }} × {{ i.quantity }}: ₹{{
+            i.subtotal }}</div>{% endfor %}<div>Delivery: ₹{{ fee }}</div>
+        <div class="price">Total: ₹{{ total }}</div>
+    </div>
+    <div class="panel"><label><input type="radio" name="method" value="COD" checked> Cash on Delivery</label></div>
+    <button class="btn btn-accent">Place order</button>
+</form>{% endblock %}

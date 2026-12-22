@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<div class="panel mx-auto narrow"><h1 class="h3">{{ title }}</h1>
+{% if validlink == False %}<p>This reset link has expired. <a href="{% url 'password_reset' %}">Request a new one</a></p>{% else %}
+<form method="post">{% csrf_token %}{% if forms %}{% for f in forms %}{{ f.as_div }}{% endfor %}{% else %}{{ form.as_div }}{% endif %}<button class="btn btn-accent w-100 mt-3">{{ title }}</button></form>{% endif %}
+{% if title == "Log in" %}<a href="{% url 'password_reset' %}">Forgot password?</a>{% endif %}</div>{% endblock %}

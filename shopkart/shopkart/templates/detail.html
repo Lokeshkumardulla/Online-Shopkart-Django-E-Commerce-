@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<div class="row g-4">{% include "card.html" %}<div class="col-md-8">
+        <h1 class="h3">{{ p.name }}</h1>
+        <p>{{ p.category }}, {{ p.stock }} in stock</p>
+        <p>{{ p.description|linebreaksbr }}</p>
+        <h2 class="h5">Reviews</h2>{% for r in p.reviews.all %}<p><span class="stars">★ {{ r.stars }}</span> <b>{{
+                r.user.username }}</b> {{ r.comment }}</p>{% empty %}<p>No reviews yet.</p>{% endfor %}
+        {% if user.is_authenticated %}<form method="post" action="{% url 'review' p.pk %}">{% csrf_token %}{{
+            form.as_div }}<button class="btn btn-primary mt-2">Save review</button></form>{% endif %}
+    </div>
+</div>
+{% endblock %}

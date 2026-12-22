@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<h1 class="h3">Your orders</h1>
+{% for o in orders %}<a class="panel d-flex justify-content-between" href="{% url 'order' o.pk %}"><span>Order #{{ o.pk
+        }}, {{ o.created|date:"d M Y" }}</span><span>₹{{ o.total }}, {{ o.status }}</span></a>{% empty %}<p>No orders
+    yet.</p>{% endfor %}{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}<h1 class="h3">Order #{{ order.pk }}</h1>
+{% if order.status == "Cancelled" %}<p class="alert alert-danger">This order was cancelled.</p>{% else %}<ol
+    class="track">{% for s, done in steps %}<li {% if done %}class="done" {% endif %}>{{ s }}</li>{% endfor %}</ol>{%
+endif %}
+<div class="panel">{% for i in order.items.all %}<div>{{ i.product.name }} × {{ i.quantity }}: ₹{{ i.subtotal }}</div>{%
+    endfor %}<div>Delivery: ₹{{ order.delivery_charge }}</div>
+    <div class="price">Total: ₹{{ order.total }}</div>
+</div>
+<div class="panel">{{ order.address }}<br>{{ order.payment.get_method_display }}, payment {{ order.payment.status|lower
+    }}</div>{% endblock %}

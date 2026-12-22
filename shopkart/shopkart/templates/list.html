@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block content %}
+<form class="row g-2 mb-4">
+    <input type="hidden" name="q" value="{{ d.q|default:'' }}">
+    <div class="col-6 col-md-3"><select class="form-select" name="category">
+            <option value="">All categories</option>{% for c in categories %}<option value="{{ c.slug }}" {% if
+                c.slug==d.category %}selected{% endif %}>{{ c }}</option>{% endfor %}
+        </select></div>
+    <div class="col-6 col-md-2"><input class="form-control" type="number" min="0" name="min_price" placeholder="Min ₹"
+            value="{{ d.min_price|default_if_none:'' }}"></div>
+    <div class="col-6 col-md-2"><input class="form-control" type="number" min="0" name="max_price" placeholder="Max ₹"
+            value="{{ d.max_price|default_if_none:'' }}"></div>
+    <div class="col-6 col-md-3"><select class="form-select" name="sort">
+            <option value="">Newest</option>
+            <option value="low" {% if d.sort=="low" %}selected{% endif %}>Price: low to high</option>
+            <option value="high" {% if d.sort=="high" %}selected{% endif %}>Price: high to low</option>
+        </select></div>
+    <div class="col-md-2"><button class="btn btn-primary w-100">Apply</button></div>
+</form>
+<div class="row g-3">{% for p in page %}{% include "card.html" %}{% empty %}<p>No products match. Try removing a filter.
+    </p>{% endfor %}</div>
+<div class="d-flex gap-3 mt-4">{% if page.has_previous %}<a
+        href="?{{ query }}&page={{ page.previous_page_number }}">Previous</a>{% endif %}<span>Page {{ page.number }} of
+        {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a
+        href="?{{ query }}&page={{ page.next_page_number }}">Next</a>{% endif %}</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block content %}
+<div id="promo" class="carousel slide mb-4" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <div class="banner">
+                <h1>Free delivery over ₹499</h1><a class="btn btn-accent" href="{% url 'products' %}">Shop now</a>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="banner alt">
+                <h2>Pay when it arrives</h2>
+                <p>Cash on Delivery on every order.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="d-flex gap-2 flex-wrap mb-4">{% for c in categories %}<a class="chip"
+        href="{% url 'products' %}?category={{ c.slug }}">{{ c }}</a>{% endfor %}</div>
+{% for title, items in sections %}{% if items %}<h2 class="h4 mt-4">{{ title }}</h2>
+<div class="row g-3">{% for p in items %}{% include "card.html" %}{% endfor %}</div>{% endif %}{% endfor %}
+{% endblock %}
